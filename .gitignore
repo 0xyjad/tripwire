@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.forge/
+*.log
+.env*
+
+# Custom UI build output is rebuilt by npm run build
+dist/ui/
+dist/ui-preview/

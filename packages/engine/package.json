@@ -1,0 +1,12 @@
+{
+  "name": "@tripwire/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic prompt-injection detection engine. No Forge imports, no network, no clock.",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}
