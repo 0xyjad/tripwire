@@ -1,5 +1,12 @@
 app:
   id: ari:cloud:ecosystem::app/ab410db7-2fef-406c-928f-affdd5b40bf7
+  rovo:
+    tag: tripwire
+    description: Detects prompt injection in Jira issues and serves sanitized issue text to AI agents.
+    keywords:
+      - prompt injection
+      - jira security
+      - ai safety
   runtime:
     name: nodejs22.x
     memoryMB: 256

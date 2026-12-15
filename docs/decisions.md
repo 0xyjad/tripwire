@@ -67,10 +67,12 @@ failure of that check.
 ## `app.rovo` metadata
 
 Forge docs say apps with `rovo:mcp` must define `app.rovo` metadata from
-5 January 2027. The current manifest schema (`@forge/manifest` 13.10.0,
-December 2026) rejects that property, so a manifest containing it cannot be
-deployed today. It is left out; before any redeploy after 5 January 2027,
-re-check the schema and add it.
+5 January 2027. As of 15 December 2026 the Forge CLI (`forge lint` and
+`forge deploy`) accepts `app.rovo`, so it is now in `manifest.yml`. The
+`@forge/manifest` 13.10.0 schema used by `npm run validate` still rejects the
+property, so `scripts/validate-manifest.ts` downgrades that single error to a
+warning and still fails on any other manifest error. Remove the exception once
+`@forge/manifest` catches up.
 
 ## Egress auto-restrict: not built
 
