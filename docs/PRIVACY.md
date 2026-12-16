@@ -16,16 +16,21 @@ storage for your site.
 
 In projects a Jira administrator has chosen to watch, Tripwire reads issue
 summaries, descriptions and comments to scan them for prompt-injection
-techniques. Text is processed in memory and is never copied into storage.
+techniques. The full text of these fields is not stored. Short escaped excerpts
+of flagged text (at most 120 characters) and short previews of decoded payloads
+are stored.
 
 ## What Tripwire stores
 
 - **Scan records:** risk scores, verdicts, rule IDs, character offsets and a
   SHA-256 hash of each scanned field, plus short escaped excerpts (at most 120
-  characters) of the flagged text.
+  characters) of the flagged text and short previews of decoded payloads.
 - **Account IDs:** the Atlassian account ID of people who review a finding,
   change settings, start a backfill, or call Tripwire's MCP tools, kept in
-  review records and the audit log. This is the personal data Tripwire stores.
+  review records and the audit log.
+- **Other possible personal data:** excerpts, decoded previews, review notes and
+  the reasons agents give when they report an issue may contain personal data if
+  the original text did.
 - **Egress alerts:** the issue key, comment ID and masked matches (first 4 and
   last 2 characters only) when something that looks like a leaked secret is
   posted to a flagged issue.
