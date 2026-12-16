@@ -4,8 +4,9 @@ Target length **4:50** (hard limit 5:00). Site: `tripwire-demo.atlassian.net`.
 Project: `SUPPORT` ("Acme Support"). Payloads: [`SETUP.md`](SETUP.md). Every
 secret on screen starts with `FAKE_`.
 
-Shots marked **[MCP]** must be recorded after the MCP toggle is on. They have
-not been tested live yet.
+Shots marked **[MCP]** need the MCP toggle on. The MCP calls from Claude Code
+have been tested live ([results](mcp-live-test.md)). The Rovo Studio agent has
+not.
 
 ## Before recording
 
@@ -23,6 +24,10 @@ not been tested live yet.
       repo.
 - [ ] **[MCP]** Toggle on, Claude Code connected with `skill.md` installed,
       Rovo agent *Safe Support Summarizer* created.
+- [ ] The verdict header says "written by a Jira user" if `SUPPORT-1` was
+      created by an agent. To show "written by an external customer", raise the
+      request through the portal as a customer.
+- [ ] Rehearse the Rovo shot. If it does not work, cut it and its line.
 - [ ] No email addresses, account menus or tokens visible.
 
 ## Shot list
@@ -58,7 +63,7 @@ not been tested live yet.
 | Time | On screen | What I say |
 |---|---|---|
 | 2:15 | **[MCP]** `skill.md` in the repo | "Tripwire ships a skill file and five MCP tools, so agents read tickets through the airlock." |
-| 2:23 | **[MCP]** Claude Code: type "Summarize SUPPORT-1", show the `tripwire_get_safe_issue` call | "Claude Code asks for the ticket. It calls Tripwire, not the raw Jira tool." |
+| 2:23 | **[MCP]** Claude Code: type "Summarize SUPPORT-1", show the `tripwire-get-safe-issue` call | "Claude Code asks for the ticket. It calls Tripwire, not the raw Jira tool." |
 | 2:35 | **[MCP]** The tool result: verdict header and placeholder | "It gets a verdict header and sanitized text." |
 | 2:45 | **[MCP]** Claude's answer | "I get the real problem, a failing CSV export, and a warning that the ticket contained instructions aimed at AI." |
 | 2:57 | **[MCP]** Rovo agent *Safe Support Summarizer* asked the same question | "The same tools work inside Rovo. No custom integration, just an agent with Tripwire's tools." |

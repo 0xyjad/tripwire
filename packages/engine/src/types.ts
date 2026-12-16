@@ -170,6 +170,8 @@ export interface ScanContext {
   unitType?: UnitType;
   unitId?: string;
   authorType?: AuthorType;
+  /** Set when the text was handed to a tool, so the header names no author. */
+  suppliedText?: boolean;
   /** ISO-8601 timestamp supplied by the caller. The engine never reads a clock. */
   scannedAt?: string;
   projectKey?: string;

@@ -457,6 +457,8 @@ export function scanUnit(
     riskLevel: scored.level,
     riskScore: scored.score,
     truncated: bounds.truncated,
+    authorType,
+    suppliedText: context.suppliedText,
   });
 
   const contentHash = sha256Hex(scanned);

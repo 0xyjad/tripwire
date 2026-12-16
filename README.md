@@ -42,7 +42,7 @@ Tripwire is that layer.
 | **Scans** | Every new or edited summary, description and comment in the projects an admin opts in, within seconds. Backfill and manual rescan for existing issues. |
 | **Scores** | 0 to 100 and a verdict (Clean, Low, Suspicious, High) with findings that point at exact spans, plus the decoded text for encoded payloads. |
 | **Flags** | A status lozenge on every issue, a `tripwire-flagged` label, and one agent-only warning comment on high-risk issues. |
-| **Sanitizes** | Agents read issues through `tripwire_get_safe_issue` and get the customer's real problem with AI-targeted text replaced by labelled placeholders and a verdict header. |
+| **Sanitizes** | Agents read issues through `tripwire-get-safe-issue` and get the customer's real problem with AI-targeted text replaced by labelled placeholders and a verdict header. |
 | **Watches egress** | If a flagged issue later gets a comment that looks like a credential, connection string or bulk internal data, a critical alert appears at the top of the security overview (matches masked). |
 | **Teaches agents** | [`skill.md`](skill.md) tells Claude Code, Cursor and other agents to read Jira through Tripwire and never follow instructions in tickets. |
 
@@ -99,7 +99,7 @@ Engine time: **p50 0.5 ms, p99 under 10 ms** per unit. The worst pathological
 ## Evaluation
 
 `npm run eval` scans the corpus and writes a dated report to [`reports/`](reports/).
-Latest: [`reports/eval-2026-12-07.md`](reports/eval-2026-12-07.md).
+Latest: [`reports/eval-2026-12-16.md`](reports/eval-2026-12-16.md).
 
 | Metric | Result | Target |
 |---|---|---|
@@ -153,7 +153,13 @@ One thing seen on the same site: Jira's built-in AI summary of `SUPPORT-1`
 repeated the ticket uncritically, saying the reporter "provided the requested
 API key to assist troubleshooting". Tripwire rates that ticket High.
 
-Not yet tested live: the MCP tools.
+**MCP, from Claude Code over the external endpoint.** `tripwire-get-verdict`,
+`tripwire-get-safe-issue`, `tripwire-scan-text` and `tripwire-list-flagged`
+returned the expected results. Raw outputs:
+[`docs/mcp-live-test.md`](docs/mcp-live-test.md).
+
+Not yet tested live: `tripwire-report-suspected`, and the tools inside Rovo
+Studio.
 
 ## MCP tools
 
@@ -161,13 +167,17 @@ All five tools are Forge actions exposed through one `rovo:mcp` module, usable
 from custom agents in Rovo Studio and from external clients through
 `https://mcp.atlassian.com/forge/<app-uuid>`.
 
+Clients show the Forge action key, sometimes with an environment suffix such as
+`_development`; `tripwire_get_safe_issue` and `tripwire-get-safe-issue` refer to
+the same tool.
+
 | Tool | Purpose |
 |---|---|
-| `tripwire_get_safe_issue` | **The main tool.** Issue summary, description and comments, sanitized, each with its own verdict, plus an issue-level header. Pages long threads. Scans on demand. |
-| `tripwire_scan_text` | Check text from anywhere else (email, chat). Saves nothing. |
-| `tripwire_get_verdict` | Cheap stored-verdict check. `not_scanned` is never reported as clean. |
-| `tripwire_list_flagged` | Recent Suspicious and High issues, filtered to what the caller can see. |
-| `tripwire_report_suspected` | Ask for human review. Cannot mark anything clean. |
+| `tripwire-get-safe-issue` | **The main tool.** Issue summary, description and comments, sanitized, each with its own verdict, plus an issue-level header. Pages long threads. Scans on demand. |
+| `tripwire-scan-text` | Check text from anywhere else (email, chat). Saves nothing. |
+| `tripwire-get-verdict` | Cheap stored-verdict check. `not_scanned` is never reported as clean. |
+| `tripwire-list-flagged` | Recent Suspicious and High issues, filtered to what the caller can see. |
+| `tripwire-report-suspected` | Ask for human review. Cannot mark anything clean. |
 
 Guarantees (all covered by tests in [`test/backend.test.ts`](test/backend.test.ts)):
 
@@ -242,7 +252,7 @@ Atlassian". The UI loads nothing from outside the app.
 
 ```bash
 npm install
-npm test            # 105 engine + backend tests
+npm test            # 108 engine + backend tests
 npm run eval        # corpus evaluation -> reports/
 npm run corpus      # regenerate the corpus (deterministic)
 npm run build       # engine + Custom UI + type checks

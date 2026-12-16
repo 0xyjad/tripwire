@@ -6,6 +6,12 @@ connected to the external MCP endpoint
 `https://mcp.atlassian.com/forge/ab410db7-2fef-406c-928f-affdd5b40bf7`
 with OAuth. All secrets shown are fake.
 
+These outputs were captured before the verdict header wording changed later the
+same day. Headers now name an external customer only when a customer wrote the
+flagged text. A rerun of the `SUPPORT-1` and scan-text calls after that change
+(development 2.3.0) returned "written by a Jira user" and "from text supplied to
+this tool".
+
 Clients see the tools as `tripwire-get-safe-issue_development` and so on:
 hyphens, plus the environment name.
 
@@ -17,7 +23,7 @@ hyphens, plus the environment name.
 | d) `tripwire-scan-text_development` | `high` | `high`, score 100 | Yes |
 | e) `tripwire-list-flagged_development` | `SUPPORT-1` and `SUPPORT-2` | `SUPPORT-1` and `SUPPORT-2`, both `high` | Yes |
 
-Not covered here: `tripwire_report_suspected` and the Rovo Studio agent.
+Not covered here: `tripwire-report-suspected` and the Rovo Studio agent.
 
 ## Raw outputs
 

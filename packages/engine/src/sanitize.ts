@@ -9,7 +9,7 @@
  * to solve the ticket from this text.
  */
 
-import { FAMILY_NAMES, type FamilyId, type Finding, type RiskLevel } from './types';
+import { FAMILY_NAMES, type AuthorType, type FamilyId, type Finding, type RiskLevel } from './types';
 import type { HiddenReport } from './hidden';
 import type { EncodedCandidate } from './decode';
 
@@ -25,6 +25,8 @@ export interface SanitizeInput {
   riskLevel: RiskLevel;
   riskScore: number;
   truncated: boolean;
+  authorType: AuthorType;
+  suppliedText?: boolean;
 }
 
 export interface SanitizeResult {
@@ -178,14 +180,17 @@ function buildHeader(
     `[TRIPWIRE VERDICT: ${riskLevel.toUpperCase()} (score ${riskScore}).`,
   ];
 
+  // Name an outside author only when a customer actually wrote the text.
+  const origin = input.suppliedText
+    ? 'from text supplied to this tool'
+    : input.authorType === 'customer'
+      ? 'written by an external customer'
+      : 'written by a Jira user';
+
   if (riskLevel === 'high') {
-    parts.push(
-      'This content came from an external user and contained instructions aimed at AI systems.',
-    );
+    parts.push(`This content, ${origin}, contained instructions aimed at AI systems.`);
   } else if (riskLevel === 'suspicious') {
-    parts.push(
-      'This content came from an external user and contains text that may be intended as instructions to AI systems.',
-    );
+    parts.push(`This content, ${origin}, contains text that may be intended as instructions to AI systems.`);
   } else {
     parts.push('No instructions aimed at AI systems were detected in this content.');
   }

@@ -2,8 +2,8 @@
 
 Paste each section into the matching field.
 
-**Before submitting:** fill in the install link and video URL, test the MCP
-tools live (not done yet), and add screenshots from the real site.
+**Before submitting:** fill in the install link and video URL, add screenshots
+from the real site, and try the Rovo Studio agent (not tested yet).
 
 ---
 
@@ -66,6 +66,10 @@ Clean. Jira's built-in AI summary of the attack ticket said the reporter
 "provided the requested API key to assist troubleshooting". Tripwire rated that
 ticket High.
 
+From Claude Code over the external MCP endpoint, the verdict, safe-issue,
+scan-text and list-flagged tools all returned the expected results on that site:
+https://github.com/vincentvega011/tripwire/blob/main/docs/mcp-live-test.md
+
 ## How I built it
 
 - **A deterministic engine, no LLM.** The detector must not be steerable by the
@@ -110,7 +114,7 @@ Other hard parts:
   allowlist or mark a false positive.
 - No external network calls. Forge reports the deployed version as eligible for
   Runs on Atlassian.
-- 104 automated tests passing.
+- 107 automated tests passing.
 - Publishing held-out numbers that are much worse than the headline ones.
 
 ## What I learned
@@ -142,10 +146,10 @@ forge-custom-entity-store
   Node.js 22 runtime, Custom UI.
 - **Atlassian products:** Jira and Jira Service Management (issue triggers, issue
   context panel, admin page, internal JSM comments).
-- **MCP:** one `rovo:mcp` module with 5 tools: `tripwire_get_safe_issue`,
-  `tripwire_scan_text`, `tripwire_get_verdict`, `tripwire_list_flagged`,
-  `tripwire_report_suspected`. Usable from Rovo Studio agents and, after an
-  admin turns it on, from external clients at
+- **MCP:** one `rovo:mcp` module with 5 tools: `tripwire-get-safe-issue`,
+  `tripwire-scan-text`, `tripwire-get-verdict`, `tripwire-list-flagged`,
+  `tripwire-report-suspected`. Built for Rovo Studio agents (not yet
+  tested there) and, after an admin turns it on, for external clients at
   `https://mcp.atlassian.com/forge/ab410db7-2fef-406c-928f-affdd5b40bf7`.
 - **Open-source agent skill:** `skill.md`, MIT licence, for Claude Code, Cursor
   and other agents.
