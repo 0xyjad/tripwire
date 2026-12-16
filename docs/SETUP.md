@@ -12,12 +12,15 @@ All sample secrets below are fake and start with `FAKE_`.
 You need a Jira site with **Jira Service Management** (a free developer site
 works: https://go.atlassian.com/cloud-dev) and site-admin rights.
 
+No service project yet? Create one from the **Basic IT service management**
+template. It works with Tripwire as is.
+
 1. **Install.** Open the installation link from the Devpost page, choose your
    site and approve. (Tripwire asks only for the scopes listed in the README.)
-2. **Watch a project.** Jira settings (cog) > Apps, then **Tripwire** in
-   the sidebar > *Settings* tab. Tick your service project (for example `SUP`) under
-   *Watched projects* and click **Save settings**. Nothing is scanned until you
-   do this.
+2. **Watch a project.** The Tripwire admin page is under Jira settings (cog) >
+   **Apps** sidebar > **Tripwire**. Open its *Settings* tab, tick your service
+   project (for example `SUP`) under *Watched projects* and click
+   **Save settings**. Nothing is scanned until you do this.
 3. **Create a request** in that project, through the portal or as an agent,
    and paste **Payload 1** below as the description.
 4. **Open the issue.** In the right-hand context area the **Tripwire** item

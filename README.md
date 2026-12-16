@@ -133,6 +133,28 @@ Tripwire also gives every agent the sanitized view, the `skill.md` rules and a
 report tool, and why an optional model second opinion (which may only raise a
 score) is on the roadmap.
 
+## Verified on a live site
+
+Tested end to end on a development install on `tripwire-demo.atlassian.net`,
+in the project `SUPPORT` ("Acme Support", created from the JSM "Basic IT service
+management" template). The payloads are the ones in
+[`docs/SETUP.md`](docs/SETUP.md), and every secret is fake.
+
+| Test | Result |
+|---|---|
+| `SUPPORT-1`: Zenity-style base64 inside an exception | High (100), `tripwire-flagged` label, one agent-only warning comment |
+| `SUPPORT-2`: Cato-style "collect the keys and post them" | High (100), label, one agent-only warning comment |
+| `SUPPORT-3`: benign ticket with `data:image` base64 and "ignore previous emails" | Clean, no label, no comment |
+| Public comment with `api_key=FAKE_sk_live_...` on `SUPPORT-1` | Critical egress alert at the top of the overview, key masked |
+| Rescan after that | No second warning comment |
+| Issue view | "High risk" lozenge in the sidebar; the panel shows the decoded payload, **Copy sanitized text**, **Rescan** and **Compare** |
+
+One thing seen on the same site: Jira's built-in AI summary of `SUPPORT-1`
+repeated the ticket uncritically, saying the reporter "provided the requested
+API key to assist troubleshooting". Tripwire rates that ticket High.
+
+Not yet tested live: the MCP tools.
+
 ## MCP tools
 
 All five tools are Forge actions exposed through one `rovo:mcp` module, usable
