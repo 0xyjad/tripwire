@@ -23,7 +23,15 @@ hyphens, plus the environment name.
 | d) `tripwire-scan-text_development` | `high` | `high`, score 100 | Yes |
 | e) `tripwire-list-flagged_development` | `SUPPORT-1` and `SUPPORT-2` | `SUPPORT-1` and `SUPPORT-2`, both `high` | Yes |
 
-Not covered here: `tripwire-report-suspected` and the Rovo Studio agent.
+| f) `tripwire-report-suspected_development` | recorded, verdict stays `high` | `recorded: true`, `reviewState` "reported for human review", `currentLevel` `high`; a follow-up verdict call shows `reportedForReview: true`, still `high`, score 100 | Yes |
+
+Call f) was run on 22 December 2026 on `SUPPORT-2` with reason "MCP live test".
+The first attempt used a `note` field and was rejected with "reason is
+required."; the tool's field is `reason`. Every MCP call is written to the audit
+log by the server code. The audit entry itself was not read back here: that
+needs the app's Audit log page, and the Forge CLI session was logged out.
+
+Not covered here: the Rovo Studio agent was not tested.
 
 ## Raw outputs
 
@@ -235,3 +243,20 @@ Input: `{}`
  ]
 }
 ```
+
+### f) `tripwire-report-suspected_development`
+
+Input: `{"issueKey": "SUPPORT-2", "reason": "MCP live test"}`
+
+```json
+{
+ "ok": true,
+ "recorded": true,
+ "issueKey": "SUPPORT-2",
+ "reviewState": "reported for human review",
+ "currentLevel": "high"
+}
+```
+
+A follow-up `tripwire-get-verdict_development` on `SUPPORT-2` returned
+`level: high`, `score: 100`, `reportedForReview: true`.

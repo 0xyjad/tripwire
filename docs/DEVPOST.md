@@ -2,11 +2,6 @@
 
 Paste each section into the matching field.
 
-**Before submitting:** fill in the install link and video URL, add screenshots
-from the real site, and try the Rovo Studio agent (not tested yet).
-
----
-
 ## Project name
 
 Tripwire
@@ -66,8 +61,9 @@ Clean. Jira's built-in AI summary of the attack ticket said the reporter
 "provided the requested API key to assist troubleshooting". Tripwire rated that
 ticket High.
 
-From Claude Code over the external MCP endpoint, the verdict, safe-issue,
-scan-text and list-flagged tools all returned the expected results on that site:
+From Claude Code over the external MCP endpoint, all five tools (verdict,
+safe-issue, scan-text, list-flagged and report-suspected) were tested live and
+returned the expected results on that site:
 https://github.com/vincentvega011/tripwire/blob/main/docs/mcp-live-test.md
 
 ## How I built it

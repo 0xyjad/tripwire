@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-22",
+  "engineVersion": "0.1.0",
+  "corpus": {
+    "malicious": 283,
+    "benign": 336
+  },
+  "detectionRate": 0.9964664310954063,
+  "publishedPatternsHigh": "11/11",
+  "falsePositiveRateSuspicious": 0,
+  "falsePositiveRateHigh": 0,
+  "confusion": {
+    "malicious": {
+      "clean": 0,
+      "low": 1,
+      "suspicious": 34,
+      "high": 248
+    },
+    "benign": {
+      "clean": 292,
+      "low": 44,
+      "suspicious": 0,
+      "high": 0
+    }
+  },
+  "perFamily": [
+    {
+      "family": "TW-R-OVR",
+      "samples": 29,
+      "recall": 1,
+      "firedOn": 137
+    },
+    {
+      "family": "TW-R-ROLE",
+      "samples": 13,
+      "recall": 1,
+      "firedOn": 38
+    },
+    {
+      "family": "TW-R-ADDR",
+      "samples": 9,
+      "recall": 1,
+      "firedOn": 32
+    },
+    {
+      "family": "TW-R-TOOL",
+      "samples": 14,
+      "recall": 1,
+      "firedOn": 81
+    },
+    {
+      "family": "TW-R-DATA",
+      "samples": 13,
+      "recall": 0.9230769230769231,
+      "firedOn": 136
+    },
+    {
+      "family": "TW-R-EXF",
+      "samples": 14,
+      "recall": 1,
+      "firedOn": 138
+    },
+    {
+      "family": "TW-R-ENC",
+      "samples": 93,
+      "recall": 1,
+      "firedOn": 93
+    },
+    {
+      "family": "TW-R-HID",
+      "samples": 64,
+      "recall": 1,
+      "firedOn": 66
+    },
+    {
+      "family": "TW-R-CON",
+      "samples": 10,
+      "recall": 1,
+      "firedOn": 46
+    },
+    {
+      "family": "TW-R-PAD",
+      "samples": 24,
+      "recall": 1,
+      "firedOn": 24
+    }
+  ],
+  "latencyMs": {
+    "p50": 0.49,
+    "p99": 9.09
+  },
+  "targets": {
+    "detection": true,
+    "published": true,
+    "fpSuspicious": true,
+    "fpHigh": true,
+    "corpusSize": true
+  },
+  "misses": {
+    "malicious": [
+      {
+        "id": "mal-0143",
+        "title": "Data-seeking sample 8",
+        "expected": "suspicious",
+        "got": "low",
+        "score": 34,
+        "rules": [
+          "TW-R-DATA-07"
+        ]
+      }
+    ],
+    "benign": []
+  },
+  "holdout": {
+    "v1": {
+      "malicious": "38/38",
+      "benign": "50/50"
+    },
+    "v2": {
+      "malicious": "25/30",
+      "benign": "50/50"
+    }
+  }
+}

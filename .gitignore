@@ -7,3 +7,6 @@ dist/
 # Custom UI build output is rebuilt by npm run build
 dist/ui/
 dist/ui-preview/
+
+# Local tooling
+.codex/

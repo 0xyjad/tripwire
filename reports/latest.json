@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-22",
   "engineVersion": "0.1.0",
   "corpus": {
     "malicious": 283,
@@ -86,8 +86,8 @@
     }
   ],
   "latencyMs": {
-    "p50": 0.47,
-    "p99": 8.65
+    "p50": 0.49,
+    "p99": 9.09
   },
   "targets": {
     "detection": true,
