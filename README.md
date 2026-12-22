@@ -11,7 +11,6 @@ alert if data starts leaking back out through a flagged ticket.
 Codegeist 2026 entry. Category: **Apps for Software Teams**. Bonus:
 **Best app with Atlassian MCP**.
 
-- Demo video: VIDEO_URL_PLACEHOLDER
 - Setup: [`docs/SETUP.md`](docs/SETUP.md) | Privacy: [`docs/PRIVACY.md`](docs/PRIVACY.md) | Agent rules: [`skill.md`](skill.md)
 - MCP endpoint: `https://mcp.atlassian.com/forge/ab410db7-2fef-406c-928f-affdd5b40bf7` (external clients need the admin toggle in [`docs/SETUP.md`](docs/SETUP.md))
 

@@ -54,4 +54,4 @@ storage is then handled under Atlassian's Forge data retention terms.
 
 ## Contact
 
-Questions or requests: https://github.com/vincentvega011/tripwire/issues
+Questions or requests: https://github.com/0xyjad/tripwire/issues
