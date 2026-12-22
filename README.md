@@ -165,6 +165,11 @@ results. Raw outputs:
 
 Not yet tested: the tools inside Rovo Studio.
 
+**Fresh install test, Dec 22 2026:** production install link on a brand-new free
+JSM site. Payload 2 via request type Get IT help reached High, score 100, label
+tripwire-flagged, one internal note, issue panel High risk, within 20 seconds.
+Payload 3 (benign) stayed clean.
+
 ## MCP tools
 
 All five tools are Forge actions exposed through one `rovo:mcp` module, usable

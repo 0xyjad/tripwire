@@ -156,6 +156,8 @@ Install from the link below, then follow part A of
 https://github.com/vincentvega011/tripwire/blob/main/docs/SETUP.md. It takes you
 to a High verdict in under five minutes using sample payloads with fake secrets.
 External MCP clients need the admin toggle described there.
+The install link was tested on a brand-new site on Dec 22 and reaches a High
+verdict in under a minute after watching a project.
 
 ## Try it out
 

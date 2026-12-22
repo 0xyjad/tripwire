@@ -23,6 +23,9 @@ template. It works with Tripwire as is.
    **Save settings**. Nothing is scanned until you do this.
 3. **Create a request** in that project, through the portal or as an agent,
    and paste **Payload 1** below as the description.
+   Create it through the customer portal or pick a request type (for example
+   Get IT help). Issues without a JSM request type still get the label and
+   verdict, but JSM refuses the warning comment.
 4. **Open the issue.** In the right-hand context area the **Tripwire** item
    shows **High risk** within a few seconds (reload once if the issue was
    already open). Expand it to see the findings, the decoded payload, and
